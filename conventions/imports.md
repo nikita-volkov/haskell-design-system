@@ -8,8 +8,10 @@ The **topic** of a module is the abstraction it primarily defines or implements 
 
 Examples of topic imports:
 - A custom or standard prelude — always unqualified
-- `Test.QuickCheck` in a module that defines `Arbitrary` instances — QuickCheck is the medium
 - `MyApp.Domain.Types` in a module that works entirely with those domain types
+- Other modules from the namespace that they get reexported from together with the current module. E.g., `Types.Name` can be imported unqualified in `Types.User` if `Types` reexports both.
+
+If the topic of a module involves multiple libraries, these libraries should be imported qualified. E.g., if a module defines instances for a type and these include `TextBuilder`, `Attoparsec`, `Arbitrary` - importing all of them to scope will likely cause name collisions and make it unclear which library a function comes from. In this case, the module's topic is the type, not the libraries that implement it.
 
 Everything else MUST be imported qualified.
 
