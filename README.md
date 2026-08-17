@@ -35,6 +35,7 @@ Named, reusable module structures. Each pattern is optional — apply it when th
 - [Intermediate Representation](patterns/intermediate-representation.md) — the same shape, applied to a data-conversion pipeline stage
 - [Transport Representation](patterns/transport-representation.md) — wire-facing DTOs at a system boundary, one per format
 - [Lawful Conversion](patterns/lawful-conversion.md) — typeclasses (`Is`/`IsSome`/`IsMany`) for conversions graded by what they preserve
+- [Plan](patterns/plan.md) — an opaque type built by an algebra, inert until discharged into a primitive form
 
 ## Anti-patterns
 
@@ -65,3 +66,7 @@ Common misapplications of module roles and structures.
 **Transport Representation** — a closed set of wire-facing DTOs at a system boundary (JSON, Binary, ...), each related to its Domain counterpart by a Lawful Conversion instance, with no internal grammar of its own.
 
 **Lawful Conversion** — the `Is`/`IsSome`/`IsMany` typeclass hierarchy for conversions between two types, graded by how much they preserve.
+
+**Plan** — an opaque parameterized type built by constructors and a lawful transformation algebra, inert on its own, and discharged by one or more functions into a primitive, non-composable form. Neutral on variance and on effects (e.g. `Hasql.Encoders.Params`, `Hasql.Session`).
+
+**DSL** — a system of Plans, one consumed by the next (e.g. `Hasql.Encoders`, where `Value` feeds `Array` feeds `Params`). A single Plan is not a DSL.
