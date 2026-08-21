@@ -18,3 +18,4 @@ Anti-patterns that apply regardless of the specific module role:
 
 - [Stray Typeclass](stray-typeclass.md) — a typeclass that does not justify its presence in the module
 - [Typeclass Dumping Ground](typeclass-dumping-ground.md) — unrelated typeclasses collected in one module
+- [Internal Module](internal-module.md) — a public module that exempts itself from semantic versioning
