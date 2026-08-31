@@ -2,6 +2,8 @@
 
 ## `Either` for Expected Failure
 
+Rule: if it must be handled, it must be explicitly typed.
+
 MUST use `Either e a` for any failure a caller should handle: validation, parsing, business rule violations, missing resources.
 
 The error type `e` MUST be a custom ADT specific to the operation or domain. It MUST enumerate the possible failure modes as distinct constructors.
